@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Enviar Dinero</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="menu.html">
+                <img src="../img/logo.png" alt="Banco Alkemy" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="deposit.html">Depositar</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="sendmoney.html">Enviar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transactions.html">Movimientos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Salir</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <h2 class="mb-3">Enviar dinero</h2>
+
+        <div class="saldo-card mb-4">
+            <p class="saldo-label">Saldo disponible</p>
+            <p class="saldo-monto" id="saldoDisplay">$0.00</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="form-card">
+                    <h5 class="mb-3">Transferir</h5>
+                    <form id="sendMoneyForm">
+                        <div class="mb-3">
+                            <label for="buscarContacto" class="form-label">Buscar contacto</label>
+                            <input type="text" class="form-control" id="buscarContacto" placeholder="Escribí un nombre">
+                            <ul id="sugerenciasContacto" class="sugerencias-lista"></ul>
+                        </div>
+                        <div class="mb-3">
+                            <label for="destinatario" class="form-label">Destinatario</label>
+                            <input type="text" class="form-control" id="destinatario" placeholder="Nombre del destinatario" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="montoEnvio" class="form-label">Monto</label>
+                            <input type="number" class="form-control form-control-lg" id="montoEnvio" placeholder="$0.00" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Enviar</button>
+                    </form>
+                    <div id="mensajeEnvio" class="alert mt-3" style="display:none;"></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="form-card">
+                    <h5 class="mb-3">Mis contactos</h5>
+                    <ul id="listaContactos" class="contactos-lista"></ul>
+                    <hr>
+                    <h6>Agregar contacto</h6>
+                    <form id="agregarContactoForm">
+                        <div class="mb-2">
+                            <input type="text" class="form-control" id="nuevoContactoNombre" placeholder="Nombre" required>
+                        </div>
+                        <div class="mb-2">
+                            <input type="email" class="form-control" id="nuevoContactoEmail" placeholder="Email" required>
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary btn-sm w-100">Agregar</button>
+                    </form>
+                    <div id="mensajeContacto" class="alert mt-2" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-3">
+        <p>&copy; 2025 Alke Wallet - Banco Alkemy</p>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/sendmoney.js"></script>
+</body>
+</html>
